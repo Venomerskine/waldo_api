@@ -3,6 +3,7 @@ import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
 import gameRoutes from './routes/game.routes.js'
+import userRoutes from './routes/user.routes.js'
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -26,5 +27,6 @@ app.use(express.json());
 
 
 app.use('/api/games', gameRoutes)
+app.use('/api/user', userRoutes)
 
 export default app;
