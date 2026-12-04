@@ -6,6 +6,7 @@ import gameRoutes from './routes/game.routes.js'
 import userRoutes from './routes/user.routes.js'
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import cookieParser from "cookie-parser"
 
 const app = express();
 
@@ -19,7 +20,7 @@ app.use(
 
 app.use(cors({
   origin: ['http://localhost:5173', 'http://localhost:5174'],
-  allowedHeaders: ['Authorization', 'Content-Type']
+  allowedHeaders: ['Authorization', 'Content-Type'], credentials: true
 }));
 app.use(helmet());
 app.use(morgan("dev"));
