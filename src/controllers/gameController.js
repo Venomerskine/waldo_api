@@ -4,6 +4,7 @@ import prisma from '../lib/prisma.js';
 
 // Get all scenes from the database
 export const getAllScenes = async (req, res) => {
+    const userId = req.user.id;
     try {
         const scenes = await prisma.scene.findMany({
             // include: {
@@ -25,6 +26,7 @@ export const getAllScenes = async (req, res) => {
 // Get a specific scene and its details (include characters) by ID
 
 export const getSceneById = async (req, res) => {
+    const userId = req.user.id;
     // console.log("Req params :", req.params.sceneId)
     const sceneId = Number(req.params.sceneId);
 
@@ -71,6 +73,7 @@ export const getSceneById = async (req, res) => {
 
 
 export const getRemainingTargets = async (req, res, next) => {
+    const userId = req.user.id;
     try {
         const gameSessionId = Number(req.params.gameSessionId);
     
@@ -112,6 +115,7 @@ export const getRemainingTargets = async (req, res, next) => {
 }
 
 export const verifyGuess = async (req, res, next) => {
+    const userId = req.user.id;
     try {
         const sceneId = Number(req.params.sceneId);
         const gameSessionId = Number(req.body.gameSessionId);
@@ -357,6 +361,7 @@ export const verifyGuess = async (req, res, next) => {
 // Start Game
 
 export const startGame = async (req, res, next) => {
+    const userId = req.user.id;
 // console.log("GameController - prisma: ", prisma.gameSessionCharacter)
 
 

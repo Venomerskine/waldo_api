@@ -26,6 +26,7 @@ export const createUser = async (req, res) => {
 
 export const loginUser = async (req, res) => {
     try {
+        console.log("Starting loggin in")
         const {email, password} = req.body;
 
         if (!email || !password) {
@@ -36,7 +37,6 @@ export const loginUser = async (req, res) => {
         };
         
         console.log("email: ", email)
-        console.log("password: ", password)
 
         // Find User
         const user = await prisma.user.findUnique({
@@ -71,7 +71,7 @@ export const loginUser = async (req, res) => {
         // Store token in HTTP-only cookie
         res.cookie("token", token, {
             httpOnly: true,
-            secure: process.env.NODEENV === "production",
+            secure: process.env.NODE_ENV === "production",
             sameSite: "lax",
             maxAge: 24 * 60 * 60 * 1000,
             path: "/"
