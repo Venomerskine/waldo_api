@@ -13,7 +13,7 @@ export const getAllScenes = async (req, res) => {
             //     },
             // },
         })
-        console.log("Scenes", scenes)
+        // console.log("Scenes", scenes)
         res.json(scenes)
     } catch(err){
         console.error("Error Loading Scenes: ", err)
@@ -77,7 +77,7 @@ export const getRemainingTargets = async (req, res, next) => {
     try {
         const gameSessionId = Number(req.params.gameSessionId);
     
-        console.log("Get Remaining Targets - Game Session Id: ", gameSessionId)
+        // console.log("Get Remaining Targets - Game Session Id: ", gameSessionId)
         if (!Number.isInteger(gameSessionId) || gameSessionId <= 0) {
             return res.status(400).json({ message: "Invalid game session ID" });
         }
@@ -96,15 +96,15 @@ export const getRemainingTargets = async (req, res, next) => {
             }
         }
     });
-    console.log("Remaining Targets: ", remainingTargets.map(({ sceneCharacterId, sceneCharacter }) => ({
-        sceneCharacterId, 
-        characterId: sceneCharacter.characterId,
-    })))
+    // console.log("Remaining Targets: ", remainingTargets.map(({ sceneCharacterId, sceneCharacter }) => ({
+    //     sceneCharacterId, 
+    //     characterId: sceneCharacter.characterId,
+    // })))
     const result = remainingTargets.map(({ sceneCharacterId, sceneCharacter }) => ({
         sceneCharacterId, 
         characterId: sceneCharacter.characterId,
     }));
-    console.log("Remaining Targets Result: ", result)
+    // console.log("Remaining Targets Result: ", result)
     return result.length > 0 ? res.status(200).json(result) : res.status(404).json({ message: "No remaining targets found" });
 } catch (err) {
     console.error("Error getting remaining targets:", err);
@@ -123,10 +123,10 @@ export const verifyGuess = async (req, res, next) => {
         const x = Number(req.body.clickedPosition?.x);
         const y = Number(req.body.clickedPosition?.y);
 
-        console.log("Verify Guess - Scene Id: ", sceneId)
-        console.log("Verify Guess - Game Session Id: ", gameSessionId)
-        console.log("Verify Guess - Character Id: ", characterId)
-        console.log("Verify Guess - Clicked Position: ", { x, y })
+        // console.log("Verify Guess - Scene Id: ", sceneId)
+        // console.log("Verify Guess - Game Session Id: ", gameSessionId)
+        // console.log("Verify Guess - Character Id: ", characterId)
+        // console.log("Verify Guess - Clicked Position: ", { x, y })
 
         if  (
             !Number.isInteger(sceneId) || 
@@ -162,10 +162,10 @@ export const verifyGuess = async (req, res, next) => {
                 }
             })
 
-            console.log("Get Remaining Targets - Remaining Targets: ", targets.map(({ sceneCharacterId, sceneCharacter }) => ({
-                sceneCharacterId, 
-                characterId: sceneCharacter.characterId,
-            })))
+            // console.log("Get Remaining Targets - Remaining Targets: ", targets.map(({ sceneCharacterId, sceneCharacter }) => ({
+            //     sceneCharacterId, 
+            //     characterId: sceneCharacter.characterId,
+            // })))
             return targets.map(({ sceneCharacterId, sceneCharacter }) => ({
                 sceneCharacterId, 
                 characterId: sceneCharacter.characterId,
@@ -368,7 +368,7 @@ export const startGame = async (req, res, next) => {
     try {
         const sceneId = Number(req.params.sceneId)
         // Log scene id
-        console.log("Start Game - Scene Id: ", sceneId)
+        // console.log("Start Game - Scene Id: ", sceneId)
 
         if (!Number.isInteger(sceneId) || sceneId <= 0) {
             return res.status(400).json({ message: "Invalid scene ID" });

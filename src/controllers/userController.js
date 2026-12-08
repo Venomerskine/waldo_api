@@ -1,6 +1,7 @@
 import bcrypt from "bcrypt"
 import prisma from "../lib/prisma.js"
 import jwt from "jsonwebtoken";
+import { success } from "zod";
 // Receive user details and create user. 
 export const createUser = async (req, res) => {
     try {
@@ -26,7 +27,7 @@ export const createUser = async (req, res) => {
 
 export const loginUser = async (req, res) => {
     try {
-        console.log("Starting loggin in")
+        // console.log("Starting loggin in")
         const {email, password} = req.body;
 
         if (!email || !password) {
@@ -36,14 +37,14 @@ export const loginUser = async (req, res) => {
             });
         };
         
-        console.log("email: ", email)
+        // console.log("email: ", email)
 
         // Find User
         const user = await prisma.user.findUnique({
             where :{email}
         })
 
-        console.log("Found user: ", user)
+        // console.log("Found user: ", user)
 
         // Verify user exists
         if (!user) return res.status(401).json({
@@ -98,13 +99,30 @@ export const loginUser = async (req, res) => {
 };
 
 export const getUserData = async(req, res) => {
-
+   
     try{
-        const userId = req.user.userId;
+        console.log("Getting user data...")
+
+        const userId = req.user.id;
+
+        console.log("userId: ", userId)
 
         const user = await prisma.user.findUnique({
             where: {
                 id: userId
+            }, 
+            select: {
+                username: true,
+                createdAt: true,
+
+                gamesessions: {
+                    where: {
+                        status: "COMPLETED"
+                    }, 
+                    select: {
+                        score: true
+                    }
+                }
             }
         })
 
@@ -112,18 +130,32 @@ export const getUserData = async(req, res) => {
 
         if (!user) {
             return res.status(404).json({
+                success: false,
                 message: "User not found"
-            })
+            });
         }
 
+        const gamesPlayed = user.gamesessions.length;
+
+        const highScore = user.gamesessions.reduce(
+            (highest, session) => Math.max(highest, session.score ?? 0), 0
+        );
+
         return res.status(200).json({
-            user
+            success: true,
+            data: {
+                username: user.username,
+                createdAt: user.createdAt,
+                gamesPlayed,
+                highScore
+            }
         })
 
     } catch(err) {
-        console.error(err);
+        console.error("Error fetching user details",err);
 
         return res.status(500).json({
+            success: false,
             message: "Internal server error"
         })
     }

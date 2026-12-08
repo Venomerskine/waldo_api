@@ -2,10 +2,10 @@ import jwt from "jsonwebtoken";
 
 export const authenticateUser = (req, res, next) => {
     try {
-        console.log("Cookie: ", req.cookies)
+        // console.log("Cookie: ", req.cookies)
         const token = req.cookies.token;
 
-        console.log("Token in middleware: ", token)
+        // console.log("Token in middleware: ", token)
 
         if (!token) {
             return res.status(401).json({
