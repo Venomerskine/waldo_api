@@ -1,11 +1,12 @@
 import express from "express"
 
 import {getAllScenes} from "../controllers/gameController.js"
-import { getSceneById } from "../controllers/gameController.js";
-import { verifyGuess } from "../controllers/gameController.js";
-import { startGame } from "../controllers/gameController.js";
-import { getRemainingTargets } from "../controllers/gameController.js";
+import { getSceneById, verifyGuess, startGame, getRemainingTargets   } from "../controllers/gameController.js";
+// import { verifyGuess } from "../controllers/gameController.js";
+// import { startGame } from "../controllers/gameController.js";
+// import { getRemainingTargets } from "../controllers/gameController.js";
 import { authenticateUser } from "../middleware/authMiddleware.js";
+
 
 const router = express.Router();
 
