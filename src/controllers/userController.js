@@ -160,3 +160,37 @@ export const getUserData = async(req, res) => {
         })
     }
 }
+
+export const getLeaderboard = async (req, res) => {
+    try {
+        const topTenRanked = await prisma.$queryRaw`
+            SELECT
+                gs.score,
+                u.username
+            FROM (
+                SELECT DISTINCT ON ("userId")
+                    "userId",
+                    score
+                FROM "GameSession"
+                WHERE status = 'COMPLETED'
+                ORDER BY "userId", score DESC
+            ) gs
+            JOIN "User" u ON u.id = gs."userId"
+            ORDER BY gs.score DESC
+            LIMIT 10;
+        `;
+
+        res.status(200).json({
+            success: true,
+            leaderboard: topTenRanked
+        });
+
+    } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+            success: false,
+            message: 'Failed to retrieve leaderboard'
+        });
+    }
+};
