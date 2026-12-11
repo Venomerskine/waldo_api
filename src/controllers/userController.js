@@ -165,6 +165,7 @@ export const getLeaderboard = async (req, res) => {
     try {
         const topTenRanked = await prisma.$queryRaw`
             SELECT
+                gs."userId",
                 gs.score,
                 u.username
             FROM (
