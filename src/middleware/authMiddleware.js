@@ -32,3 +32,34 @@ export const authenticateUser = (req, res, next) => {
         });
     }
 };
+
+
+export const optionalAuthenticateUser = (req, res, next) => {
+    try {
+        const token = req.cookies?.token;
+
+        // No cookie: continue as a guest
+        if (!token) {
+            req.user = null;
+            return next();
+        }
+
+        // Cookie exists: verify it
+        const decode = jwt.verify(
+            token,
+            process.env.JWT_SECRET
+        );
+
+        req.user = {
+            id: decode.sub
+        };
+
+        next();
+
+    } catch (err) {
+        return res.status(401).json({
+            success: false,
+            message: "Invalid or expired session"
+        });
+    }
+};

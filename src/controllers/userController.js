@@ -103,6 +103,12 @@ export const getUserData = async(req, res) => {
     try{
         console.log("Getting user data...")
 
+        if (!req.user) {
+            return res.status(200).json({
+                success: true,
+                data: null
+            });
+        }
         const userId = req.user.id;
 
         console.log("userId: ", userId)

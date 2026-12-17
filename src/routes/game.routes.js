@@ -5,15 +5,15 @@ import { getSceneById, verifyGuess, startGame, getRemainingTargets   } from "../
 // import { verifyGuess } from "../controllers/gameController.js";
 // import { startGame } from "../controllers/gameController.js";
 // import { getRemainingTargets } from "../controllers/gameController.js";
-import { authenticateUser } from "../middleware/authMiddleware.js";
+import { authenticateUser, optionalAuthenticateUser } from "../middleware/authMiddleware.js";
 
 
 const router = express.Router();
 
-router.get("/home", authenticateUser, getAllScenes)
-router.get("/scenes/:sceneId", authenticateUser, getSceneById)
-router.post("/scenes/:sceneId/verify-guess", authenticateUser, verifyGuess)
-router.post("/scenes/:sceneId/startGame", authenticateUser, startGame)
-router.get("/gameSession/:gameSessionId/remainingTargets", authenticateUser, getRemainingTargets)
+router.get("/home",  optionalAuthenticateUser, getAllScenes)
+router.get("/scenes/:sceneId", optionalAuthenticateUser, getSceneById)
+router.post("/scenes/:sceneId/verify-guess", optionalAuthenticateUser,  verifyGuess)
+router.post("/scenes/:sceneId/startGame", optionalAuthenticateUser, startGame)
+router.get("/gameSession/:gameSessionId/remainingTargets", optionalAuthenticateUser, getRemainingTargets)
 
 export default router;
