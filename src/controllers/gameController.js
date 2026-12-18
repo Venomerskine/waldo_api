@@ -1,5 +1,7 @@
 import prisma from '../lib/prisma.js';
 
+import crypto from "crypto";
+
 // get all scenes
 
 // Get all scenes from the database
@@ -366,6 +368,14 @@ export const startGame = async (req, res, next) => {
     // const userId = req.user.id;
     const userId = req.user?.id ?? null;
 // console.log("GameController - prisma: ", prisma.gameSessionCharacter)
+
+let claimToken = null;
+let claimTokenHash = null;
+
+if (!userId) {
+    const claimToken = crypto.randomBytes(32).toString("hex")
+    const claimTokenHash = crypto.createHash("sha256").update(claimToken).digest("hex");
+}
 
 
     try {
