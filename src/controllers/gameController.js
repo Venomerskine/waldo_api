@@ -424,7 +424,8 @@ if (!userId) {
          return res.status(201).json({
             gameSessionId: game.id,
             status: game.status,
-            remainingCount: game.characters.length
+            remainingCount: game.characters.length,
+            claimToken
          })
 } catch (error) {
     if (error.message === "Scene has no Targets") {
