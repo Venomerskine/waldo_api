@@ -15,5 +15,6 @@ router.get("/scenes/:sceneId", optionalAuthenticateUser, getSceneById)
 router.post("/scenes/:sceneId/verify-guess", optionalAuthenticateUser,  verifyGuess)
 router.post("/scenes/:sceneId/startGame", optionalAuthenticateUser, startGame)
 router.get("/gameSession/:gameSessionId/remainingTargets", optionalAuthenticateUser, getRemainingTargets)
+router.post("/claim-guest-session", authenticateUser)
 
 export default router;

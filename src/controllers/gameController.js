@@ -373,8 +373,8 @@ let claimToken = null;
 let claimTokenHash = null;
 
 if (!userId) {
-    const claimToken = crypto.randomBytes(32).toString("hex")
-    const claimTokenHash = crypto.createHash("sha256").update(claimToken).digest("hex");
+    claimToken = crypto.randomBytes(32).toString("hex")
+    claimTokenHash = crypto.createHash("sha256").update(claimToken).digest("hex");
 }
 
 
@@ -412,6 +412,7 @@ if (!userId) {
                             sceneCharacterId: target.id,
                         }))
                     },
+                    claimTokenHash
                 },
                 include: {
                     characters: true,
