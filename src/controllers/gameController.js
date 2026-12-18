@@ -436,3 +436,24 @@ if (!userId) {
 }
 };
 
+export const claimGuestSession = async (req, res) => {
+    try {
+        const userId = req.user.id;
+        const { guestToken } = req.body;
+
+        if (!guestToken) {
+            return res.status(400).json({
+                message: "Guest token is required"
+            });
+        }
+
+        // Your existing guest-session lookup and claiming logic here.
+
+    } catch (err) {
+        console.error("Error claiming guest session:", err);
+
+        return res.status(500).json({
+            message: "Failed to claim guest session"
+        });
+    }
+};

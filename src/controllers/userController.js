@@ -5,23 +5,57 @@ import { success } from "zod";
 // Receive user details and create user. 
 export const createUser = async (req, res) => {
     try {
-        const email = req.body.email
-        const password = req.body.password
+        const { email, password } = req.body;
+
         const hashedPassword = await bcrypt.hash(password, 12)
+
+        
 
         console.log("email: ", email)
         console.log("hashedPassword: ", hashedPassword)
 
-        await prisma.user.create({
+        const user = await prisma.user.create({
             data: {
                 username: email,
-                email: email,
+                email,
                 passwordHash: hashedPassword,
+            }
+        })
+
+        const token = jwt.sign(
+            {sub: user.id},
+            process.env.JWT_SECRET,
+            { expiresIn: "1d"}
+        );
+
+        res.cookie("token", token, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            maxAge: 7 * 24 * 60 * 60 * 1000
+        })
+
+        return res.status(201).json({
+            message: "Account created successfully",
+            user: {
+                id: user.id,
+                email: user.email,
+                username: user.username
             }
         })
 
     } catch(err) {
         console.error("Error creating user: ", err)
+
+        if(err.code === "p2002") {
+            return res.status(409).json({
+                message: "An account with this email already exists"
+            });
+        }
+
+        return res.status(500).json({
+            message: "Account creation failed"
+        })
     }
 }
 
