@@ -112,7 +112,8 @@ export const getRemainingTargets = async (req, res, next) => {
         characterId: sceneCharacter.characterId,
     }));
     // console.log("Remaining Targets Result: ", result)
-    return result.length > 0 ? res.status(200).json(result) : res.status(404).json({ message: "No remaining targets found" });
+    // return result.length > 0 ? res.status(200).json(result) : res.status(404).json({ message: "No remaining targets found" });
+    return res.status(200).json(result);
 } catch (err) {
     console.error("Error getting remaining targets:", err);
     return res.status(500).json({
