@@ -448,6 +448,33 @@ export const claimGuestSession = async (req, res) => {
         }
 
         // Your existing guest-session lookup and claiming logic here.
+        const tokenHash = crypto
+            .createHash("sha256")
+            .update(guestToken)
+            .digest("hex");
+
+        const result = await prisma.gameSession.updateMany({
+            where: {
+                claimTokenHash: tokenHash,
+                userId: null,
+                status: "COMPLETED"
+            },
+            data: {
+                userId,
+                claimTokenHash: null
+            }
+        });
+
+        if (result.count !== 1) {
+            return res.status(404).json({
+                message: "Guest session not found or cannot be claimed"
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Guest session successfully claimed"
+        });
 
     } catch (err) {
         console.error("Error claiming guest session:", err);

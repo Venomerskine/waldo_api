@@ -53,9 +53,11 @@ model GameSession {
   user        User?                  @relation(fields: [userId], references: [id], onDelete: Cascade)
   scene       Scene                  @relation(fields: [sceneId], references: [id], onDelete: Cascade)
 
-  claimTokenHash String? @unique
 
   characters  GameSessionCharacter[]
+
+  
+  claimTokenHash String? @unique
 }
 
 model GameSessionCharacter {
