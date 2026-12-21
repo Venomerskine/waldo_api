@@ -305,7 +305,7 @@ export const verifyGuess = async (req, res, next) => {
                 completedAt = new Date();
 
                 const elapsedTimeInSeconds = (completedAt - game.startedAt) / 1000;
-                score = Math.max(0, 10000 - elapsedTimeInSeconds * 10);
+                score = Math.max(0, 10000 - Math.floor(elapsedTimeInSeconds * 10));
 
                 await tx.gameSession.update({
                     where: { id: gameSessionId },
