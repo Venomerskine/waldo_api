@@ -47,7 +47,7 @@ export const createUser = async (req, res) => {
     } catch(err) {
         console.error("Error creating user: ", err)
 
-        if(err.code === "p2002") {
+        if(err.code === "P2002") {
             return res.status(409).json({
                 message: "An account with this email already exists"
             });
