@@ -12,7 +12,6 @@ export const createUser = async (req, res) => {
         
 
         console.log("email: ", email)
-        console.log("hashedPassword: ", hashedPassword)
 
         const user = await prisma.user.create({
             data: {
