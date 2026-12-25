@@ -20,7 +20,7 @@ app.use(
 
 app.use(cors({
   origin: ['http://localhost:5173', 'http://localhost:5174'],
-  allowedHeaders: ['Authorization', 'Content-Type'], credentials: true
+  allowedHeaders: ['Authorization', 'Content-Type', 'x-guest-token'], credentials: true
 }));
 app.use(helmet());
 app.use(morgan("dev"));
