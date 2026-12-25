@@ -174,10 +174,6 @@ export const verifyGuess = async (req, res, next) => {
         const getRemainingTargets = async (db = prisma) => {
             const gameSessionId = Number(req.body.gameSessionId);
 
-            if(game.userId !== req.user.id) {
-                return res.status(403).json({ message: "You are not authorized to access this game session" });
-            }
-
             const targets = await db.gameSessionCharacter.findMany({
                 where: {
                     gameSessionId,
@@ -193,10 +189,6 @@ export const verifyGuess = async (req, res, next) => {
                 }
             })
 
-            // console.log("Get Remaining Targets - Remaining Targets: ", targets.map(({ sceneCharacterId, sceneCharacter }) => ({
-            //     sceneCharacterId, 
-            //     characterId: sceneCharacter.characterId,
-            // })))
             return targets.map(({ sceneCharacterId, sceneCharacter }) => ({
                 sceneCharacterId, 
                 characterId: sceneCharacter.characterId,
