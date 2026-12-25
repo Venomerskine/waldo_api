@@ -274,7 +274,7 @@ export const verifyGuess = async (req, res, next) => {
 
 
                 return { error: "CHARACTER_ALREADY_FOUND",
-                    remainingCount: await getRemainingTargets(),
+                    remainingCount: await getRemainingTargets(tx),
                  };
             }
 
@@ -305,7 +305,7 @@ export const verifyGuess = async (req, res, next) => {
                     foundAt: null,
                     alreadyFound: false,
                     remainingCount,
-                    remainingTargets: await getRemainingTargets(),
+                    remainingTargets: await getRemainingTargets(tx),
                     status: game.status,
                 };
             }
