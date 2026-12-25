@@ -197,11 +197,15 @@ export const verifyGuess = async (req, res, next) => {
         const result = await prisma.$transaction(async (tx) => {
             const game = await tx.gameSession.findUnique({
                 where: { id: gameSessionId },
-                select: { sceneId: true, status: true, startedAt: true },
+                select: { sceneId: true, status: true, startedAt: true, userId: true },
             });
 
             if (!game || game.sceneId !== sceneId) {
                 return { error: "GAME_NOT_FOUND" };
+            }
+
+            if (game.userId !== null && game.userId !== req.user?.id) {
+                return { error: "UNAUTHORIZED" };
             }
 
             if (game.status !== "IN_PROGRESS") {
@@ -371,7 +375,12 @@ export const verifyGuess = async (req, res, next) => {
             return res.status(409).json({ message: "Character has already been found in this game session" });
         }
 
-        //  console.log("Game controller - Remaining Targets: ", await getRemainingTargets())
+        if (result.error === "UNAUTHORIZED") {
+            return res.status(403).json({
+                message: "You are not authorized to access this game session"
+            });
+        }
+                //  console.log("Game controller - Remaining Targets: ", await getRemainingTargets())
 
         return res.status(200).json(result);
     } catch (error) {
