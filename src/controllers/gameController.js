@@ -80,13 +80,33 @@ export const getRemainingTargets = async (req, res, next) => {
     try {
         const gameSessionId = Number(req.params.gameSessionId);
 
-        if(game.userId !== req.user.id) {
-                return res.status(403).json({ message: "You are not authorized to access this game session" });
-            }
-    
+        
         // console.log("Get Remaining Targets - Game Session Id: ", gameSessionId)
         if (!Number.isInteger(gameSessionId) || gameSessionId <= 0) {
             return res.status(400).json({ message: "Invalid game session ID" });
+        }
+        
+        const game = await prisma.gameSession.findUnique({
+            where: {id: gameSessionId},
+            select: {
+                userId: true,
+            }
+        });
+
+        if (!game) {
+            return res.status(404).json({
+                message: "Game session not found"
+            })
+        }
+
+        // if(game.userId !== req.user.id) {
+        //         return res.status(403).json({ message: "You are not authorized to access this game session" });
+        //     }
+
+        if(game.userId !== null && game.userId !== req.user?.id) {
+            return res.status(403).json({
+                message: "You are not authorise to access this session"
+            });
         }
        
     const remainingTargets = await prisma.gameSessionCharacter.findMany({
@@ -115,12 +135,9 @@ export const getRemainingTargets = async (req, res, next) => {
     // return result.length > 0 ? res.status(200).json(result) : res.status(404).json({ message: "No remaining targets found" });
     return res.status(200).json(result);
 } catch (err) {
-    console.error("Error getting remaining targets:", err);
-    return res.status(500).json({
-        message: "Internal Server Error!"
-    })  
+    next(err);
 }
-}
+};
 
 export const verifyGuess = async (req, res, next) => {
     // const userId = req.user.id;
