@@ -172,7 +172,6 @@ export const verifyGuess = async (req, res, next) => {
 
         // Get remaining targets output look like this: [{ sceneCharacterId: 1, characterId: 1 }, { sceneCharacterId: 2, characterId: 2 }]
         const getRemainingTargets = async (db = prisma) => {
-            const gameSessionId = Number(req.body.gameSessionId);
 
             const targets = await db.gameSessionCharacter.findMany({
                 where: {
