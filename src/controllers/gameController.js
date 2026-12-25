@@ -232,7 +232,7 @@ export const verifyGuess = async (req, res, next) => {
             }
 
             if (!isAuthorizedGameSession(game, req)) {
-                return {error: "UNATHORISED"}
+                return {error: "UNAUTHORIZED"}
             }
 
             if (game.userId !== null && game.userId !== req.user?.id) {
