@@ -130,11 +130,6 @@ export const getRemainingTargets = async (req, res, next) => {
         //         return res.status(403).json({ message: "You are not authorized to access this game session" });
         //     }
 
-        if(game.userId !== null && game.userId !== req.user?.id) {
-            return res.status(403).json({
-                message: "You are not authorise to access this session"
-            });
-        }
        
     const remainingTargets = await prisma.gameSessionCharacter.findMany({
         where: {
@@ -233,10 +228,6 @@ export const verifyGuess = async (req, res, next) => {
 
             if (!isAuthorizedGameSession(game, req)) {
                 return {error: "UNAUTHORIZED"}
-            }
-
-            if (game.userId !== null && game.userId !== req.user?.id) {
-                return { error: "UNAUTHORIZED" };
             }
 
             if (game.status !== "IN_PROGRESS") {
