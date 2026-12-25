@@ -2,6 +2,27 @@ import prisma from '../lib/prisma.js';
 
 import crypto from "crypto";
 
+const isAuthorizedGameSession = (game, req) => {
+    // Authenticated game session
+    if (game.userId !== null) {
+        return game.userId === req.user?.id;
+    }
+
+    // Guest game session
+    const guestToken = req.get("x-guest-token");
+
+    if (!guestToken || !game.claimTokenHash) {
+        return false;
+    }
+
+    const tokenHash = crypto
+        .createHash("sha256")
+        .update(guestToken)
+        .digest("hex");
+
+    return tokenHash === game.claimTokenHash;
+};
+
 // get all scenes
 
 // Get all scenes from the database
@@ -90,6 +111,7 @@ export const getRemainingTargets = async (req, res, next) => {
             where: {id: gameSessionId},
             select: {
                 userId: true,
+                claimTokenHash: true,
             }
         });
 
@@ -99,6 +121,11 @@ export const getRemainingTargets = async (req, res, next) => {
             })
         }
 
+        if (!isAuthorizedGameSession(game, req)) {
+            return res.status(403).json({
+                message: "You are not athorised to access this game session"
+            })
+        }
         // if(game.userId !== req.user.id) {
         //         return res.status(403).json({ message: "You are not authorized to access this game session" });
         //     }
@@ -197,11 +224,15 @@ export const verifyGuess = async (req, res, next) => {
         const result = await prisma.$transaction(async (tx) => {
             const game = await tx.gameSession.findUnique({
                 where: { id: gameSessionId },
-                select: { sceneId: true, status: true, startedAt: true, userId: true },
+                select: { sceneId: true, status: true, startedAt: true, userId: true, claimTokenHash: true },
             });
 
             if (!game || game.sceneId !== sceneId) {
                 return { error: "GAME_NOT_FOUND" };
+            }
+
+            if (!isAuthorizedGameSession(game, req)) {
+                return {error: "UNATHORISED"}
             }
 
             if (game.userId !== null && game.userId !== req.user?.id) {
